@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridwise: CSS Grid &amp; Flexbox Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0b1d30">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Practice every CSS Grid and Flexbox property with a live playground, challenges and a cheatsheet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 9%27%3E%3Crect width=%279%27 height=%279%27 fill=%27%230b1d30%27/%3E%3Cpath d=%27M1 1h2v2H1zM4 4h2v2H4zM7 7h1v1H7z%27 fill=%27%23ffc94d%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#10243a;--muted:#5a6f85;--line:#cdd8e4;--acc:#f2a900;--onacc:#10243a;--ok:#16a34a;--cl:78%;--it:#10243a;
+--ui:"Sora","Avenir Next","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1d30;--card:#12304d;--ink:#eaf2fb;--muted:#8fb0d0;--line:#24496b;--acc:#ffc94d;--ok:#4ade80;--cl:36%;--it:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1d30;--card:#12304d;--ink:#eaf2fb;--muted:#8fb0d0;--line:#24496b;--acc:#ffc94d;--ok:#4ade80;--cl:36%;--it:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:700px){input,select,textarea{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+noscript p{padding:20px;text-align:center}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui);padding:0 14px calc(84px + env(safe-area-inset-bottom,0px));max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.logo{width:34px;height:34px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px}
+.logo i{background:var(--ink);border-radius:2px}.logo i:nth-child(1),.logo i:nth-child(5),.logo i:nth-child(9){background:var(--acc)}
+h1{font-size:20px;font-weight:800;margin:0;letter-spacing:-.02em;flex:1}
+h1 small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0}
+h2{font-size:13px;font-weight:600;margin:0 0 10px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.view{display:none}.view.on{display:block}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font:600 11px var(--mono);color:var(--muted);gap:3px}
+input,select,textarea{font:13px var(--mono);padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.stage{height:300px;padding:0;border:2px dashed var(--acc);border-radius:10px;resize:vertical;overflow:auto;position:relative;
+background:repeating-linear-gradient(0deg,transparent 0 19px,var(--line) 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,var(--line) 19px 20px)}
+.item,.stage [class^="b"]{background:#cfe3f5;--h:calc(var(--i)*47 + 190);background:hsl(var(--h) 70% var(--cl));color:var(--it);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;min-width:26px;min-height:26px;box-shadow:inset 0 0 0 2px hsl(var(--h) 70% 45%)}
+.item{cursor:pointer}.item.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:600}
+pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word}
+.two{display:grid;gap:12px}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+.ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.ref .card{margin:0}.ref code{font:600 13px var(--mono);color:var(--acc)}
+.ref p{margin:4px 0 8px;color:var(--muted);font-size:13px}.ref pre{background:var(--bg);padding:8px;border-radius:8px}
+.status{font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.status.ok{color:var(--ok);border-color:var(--ok)}
+.pair{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:700px){.pair{grid-template-columns:1fr 1fr}}
+.pair .stage{height:190px;resize:none}
+.seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.seg button{flex:1;border:0;background:transparent;font-weight:600;color:var(--muted)}.seg button.on{background:var(--ink);color:var(--bg)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;max-width:200px;border:0;background:transparent;font-weight:600;color:var(--muted)}
+nav button.on{background:var(--acc);color:var(--onacc)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Gridwise<small>CSS Grid &amp; Flexbox lab</small></h1>
+  <button id="theme" aria-label="Toggle theme">Theme</button>
+</header>
+<div class="seg" id="seg"><button data-m="grid">Grid</button><button data-m="flex">Flexbox</button></div>
+
+<noscript><p>Gridwise needs JavaScript. Please enable it and reload.</p></noscript>
+<main>
+<div class="view on" id="v-play">
+  <div class="card"><h2>Start from a preset</h2><div class="chips" id="presets"></div></div>
+  <div class="two">
+    <div>
+      <div class="card"><h2>Container</h2><div class="ctl" id="cctl"></div></div>
+      <div class="card"><h2>Item <span id="selname"></span> <span style="font-weight:400;color:var(--muted)">(tap a box)</span></h2><div class="ctl" id="ictl"></div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Preview <span style="font-weight:400;color:var(--muted)">drag the corner to resize</span></h2>
+        <div class="stage" id="stage"></div>
+        <div class="row"><button id="add">Add item</button><button id="rem">Remove item</button><button id="reset">Reset</button></div></div>
+      <div class="card"><h2>Your CSS</h2><pre id="out"></pre><div class="row"><button class="primary" id="copy">Copy CSS</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-chal">
+  <div class="card"><h2>Challenges</h2><div class="chips" id="chips"></div></div>
+  <div class="card">
+    <h2 id="ctitle"></h2><p id="cdesc" style="margin:0 0 10px;color:var(--muted)"></p>
+    <div class="pair">
+      <div><label>Target</label><div class="stage" id="tgt"></div></div>
+      <div><label>Yours</label><div class="stage" id="mine"></div></div>
+    </div>
+    <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">Write CSS with <b>.c</b> for the container and <b>.b1</b>, <b>.b2</b> … for the boxes.</p>
+    <textarea id="code" rows="8" spellcheck="false"></textarea>
+    <div class="row"><span class="status" id="status">Not matching yet</span><button id="peek">Show solution</button></div>
+    <pre id="sol" style="margin-top:10px" hidden></pre>
+  </div>
+</div>
+
+<div class="view" id="v-ref"><div class="ref" id="ref"></div></div>
+</main>
+
+<nav>
+  <button data-v="play" class="on">Playground</button>
+  <button data-v="chal">Challenges</button>
+  <button data-v="ref">Cheatsheet</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const GCP=[['grid-template-columns','repeat(3, 1fr)'],['grid-template-rows','repeat(2, 80px)'],['grid-template-areas',''],['gap','8px'],
+['grid-auto-flow',['row','column','row dense','column dense']],['grid-auto-columns','auto'],['grid-auto-rows','auto'],
+['justify-items',['stretch','start','center','end']],['align-items',['stretch','start','center','end','baseline']],
+['justify-content',['normal','start','center','end','space-between','space-around','space-evenly','stretch']],
+['align-content',['normal','start','center','end','space-between','space-around','space-evenly','stretch']]];
+const GIP=[['grid-column',''],['grid-row',''],['grid-area',''],['justify-self',['auto','stretch','start','center','end']],['align-self',['auto','stretch','start','center','end']],['order','']];
+let CP,IP,DEF,NEUTRAL,PRESETS,CH,REF;
+const GNEUTRAL={'grid-auto-flow':'row','grid-auto-columns':'auto','grid-auto-rows':'auto','justify-items':'stretch','align-items':'stretch','justify-content':'normal','align-content':'normal'};
+const GPRESETS={
+ 'Basic 3×2':{},
+ 'Auto-fit cards':{'grid-template-columns':'repeat(auto-fit, minmax(90px, 1fr))','grid-template-rows':'','grid-auto-rows':'70px'},
+ 'Holy grail':{'grid-template-columns':'80px 1fr 80px','grid-template-rows':'50px 1fr 50px','grid-template-areas':'"head head head" "nav main side" "foot foot foot"',items:[{'grid-area':'head'},{'grid-area':'nav'},{'grid-area':'main'},{'grid-area':'side'},{'grid-area':'foot'}]},
+ 'Spanning':{'grid-template-columns':'repeat(4, 1fr)','grid-template-rows':'repeat(3, 70px)',items:[{'grid-column':'1 / 3','grid-row':'1 / 3'},{'grid-column':'span 2'},{},{},{'grid-column':'2 / -1'},{}]},
+ 'Centered':{'justify-items':'center','align-items':'center','justify-content':'center','grid-template-columns':'repeat(3, 70px)'},
+ 'Dense flow':{'grid-template-columns':'repeat(4, 1fr)','grid-template-rows':'','grid-auto-rows':'60px','grid-auto-flow':'row dense',items:[{'grid-column':'span 3'},{'grid-column':'span 2'},{'grid-column':'span 2'},{},{},{}]}
+};
+const GCH=[
+ {t:'Three columns',d:'Arrange six boxes in three equal columns with a 10px gap.',n:6,css:'.c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}'},
+ {t:'A wide first box',d:'Four columns, 50px rows, and box 1 spans three columns.',n:5,css:'.c{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:50px;gap:8px}.b1{grid-column:span 3}'},
+ {t:'Center the grid',d:'Two 70px columns, 50px rows, centered inside the container both ways.',n:4,css:'.c{display:grid;grid-template-columns:repeat(2,70px);grid-auto-rows:50px;gap:8px;justify-content:center;align-content:center}'},
+ {t:'Page layout',d:'Header and footer span the full width. Nav, main and sidebar sit between them.',n:5,css:'.c{display:grid;grid-template-columns:70px 1fr 70px;grid-template-rows:40px 1fr 40px;gap:8px}.b1,.b5{grid-column:1/-1}'},
+ {t:'Move the last box first',d:'Four columns with 60px rows. Box 4 comes first without changing the HTML.',n:4,css:'.c{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:60px;gap:8px}.b4{order:-1}'}
+];
+const GREF=[
+['display: grid','Turns an element into a grid container.','display: grid;'],
+['grid-template-columns / rows','Defines the tracks. fr shares free space, repeat() avoids repetition.','grid-template-columns: 1fr 2fr 100px;'],
+['minmax(a, b)','A track that is never below a or above b.','grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));'],
+['grid-template-areas','Names regions, then items claim them with grid-area.','grid-template-areas: "h h" "s m";'],
+['gap','Space between tracks. Also row-gap and column-gap.','gap: 12px 20px;'],
+['grid-auto-flow','How auto-placed items fill the grid. dense backfills holes.','grid-auto-flow: row dense;'],
+['grid-auto-rows / columns','Size of tracks created implicitly.','grid-auto-rows: 80px;'],
+['justify-items / align-items','Aligns items inside their cell (horizontal / vertical).','justify-items: center;'],
+['justify-content / align-content','Aligns the whole grid inside the container when tracks are smaller than it.','justify-content: space-between;'],
+['grid-column / grid-row','Places an item by line numbers or span. -1 is the last line.','grid-column: 1 / -1;'],
+['grid-area','Shorthand for row-start / col-start / row-end / col-end, or a named area.','grid-area: 1 / 2 / 3 / 4;'],
+['justify-self / align-self','Aligns one item inside its own cell.','align-self: end;'],
+['order','Changes visual order of items. Lower comes first.','order: -1;'],
+['subgrid','A nested grid that reuses the parent’s tracks.','grid-template-columns: subgrid;'],
+['Named lines','Give lines names in brackets, then place by name.','grid-template-columns: [start] 1fr [mid] 1fr [end];']
+];
+let S={C:{},items:[{},{},{},{},{},{}],sel:0,view:'play',ch:0,solved:[],code:{},mode:'grid',store:{}};
+try{const r=localStorage.getItem('gridwise');if(r)S={...S,...JSON.parse(r)};}catch(e){}
+const save=()=>{try{localStorage.setItem('gridwise',JSON.stringify(S));}catch(e){}};
+
+/* ---------- playground ---------- */
+function field(host,[k,v],set){
+  const l=document.createElement('label');l.textContent=k;let el;
+  if(Array.isArray(v)){el=document.createElement('select');v.forEach(o=>el.add(new Option(o,o)));}
+  else if(k==='grid-template-areas'){el=document.createElement('textarea');el.rows=2;el.placeholder='"a a" "b c"';}
+  else{el=document.createElement('input');el.placeholder=k==='order'?'0':k==='gap'?'8px':S.mode==='flex'?'e.g. 1':'e.g. 1 / 3';}
+  el.dataset.k=k;el.addEventListener('input',()=>{set(k,el.value);render();});l.append(el);host.append(l);
+}
+function buildFields(){$('#cctl').innerHTML='';$('#ictl').innerHTML='';CP.forEach(p=>field($('#cctl'),p,(k,v)=>S.C[k]=v));
+IP.forEach(p=>field($('#ictl'),p,(k,v)=>S.items[S.sel][k]=v));}
+function sync(){
+  document.querySelectorAll('#cctl [data-k]').forEach(e=>e.value=S.C[e.dataset.k]??'');
+  document.querySelectorAll('#ictl [data-k]').forEach(e=>{const isSel=e.tagName==='SELECT';e.value=S.items[S.sel]?.[e.dataset.k]??(isSel?'auto':'');});
+}
+const active=(it)=>Object.entries(it).filter(([k,v])=>v&&v!=='auto');
+function render(){
+  if(S.sel>=S.items.length)S.sel=S.items.length-1;
+  const st=$('#stage');st.innerHTML='';st.style.cssText='display:'+(S.mode==='flex'?'flex':'grid')+';';
+  CP.forEach(([k])=>{const v=S.C[k];if(v&&v!==NEUTRAL[k])st.style.setProperty(k,v);});
+  S.items.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='item'+(i===S.sel?' sel':'');d.textContent=i+1;d.style.setProperty('--i',i);
+    active(it).forEach(([k,v])=>d.style.setProperty(k,v));
+    d.onclick=()=>{S.sel=i;sync();render();};st.append(d);
+  });
+  $('#selname').textContent='.item-'+(S.sel+1);
+  let css='.container {\n  display: '+(S.mode==='flex'?'flex':'grid')+';\n';
+  CP.forEach(([k])=>{const v=S.C[k];if(v&&v!==NEUTRAL[k])css+=`  ${k}: ${v};\n`;});css+='}\n';
+  S.items.forEach((it,i)=>{const a=active(it);if(a.length)css+=`\n.item-${i+1} {\n${a.map(([k,v])=>`  ${k}: ${v};\n`).join('')}}\n`;});
+  $('#out').textContent=css;save();
+}
+function preset(n){const p=PRESETS[n];S.C={...DEF};S.items=defItems();Object.entries(p).forEach(([k,v])=>{if(k!=='items')S.C[k]=v;});if(p.items)S.items=p.items.map(x=>({...x}));S.sel=0;sync();render();}
+function buildPresets(){$('#presets').innerHTML='';Object.keys(PRESETS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>preset(n);$('#presets').append(b);});}
+$('#add').onclick=()=>{S.items.push(S.mode==='flex'?{width:'64px',height:'50px'}:{});render();};
+$('#rem').onclick=()=>{if(S.items.length>1){S.items.pop();if(S.sel>=S.items.length)S.sel=S.items.length-1;sync();render();}};
+$('#reset').onclick=()=>preset(Object.keys(PRESETS)[0]);
+$('#copy').onclick=async()=>{const t=$('#out').textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true;}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove();}catch(e2){}}
+  $('#copy').textContent=ok?'Copied':'Select the CSS and copy';setTimeout(()=>$('#copy').textContent='Copy CSS',1500);};
+
+/* ---------- challenges ---------- */
+let styleT=document.createElement('style'),styleM=document.createElement('style');document.head.append(styleT,styleM);
+const scope=(css,id)=>css.replace(/\.c(?![\w-])/g,'#'+id).replace(/\.b(\d+)/g,'#'+id+' .b$1');
+const pretty=c=>c.replace(/\{/g,' {\n  ').replace(/;(?!\})/g,';\n  ').replace(/\}/g,'\n}\n').replace(/\n  \n/g,'\n');
+function fill(id,n){const el=$('#'+id);el.innerHTML='';for(let i=1;i<=n;i++){const b=document.createElement('div');b.className='b'+i;b.style.setProperty('--i',i-1);b.textContent=i;if(S.mode==='flex'){b.style.width='56px';b.style.padding=(8+(i%3)*10)+'px 0';}el.append(b);}}
+function loadChal(){
+  const c=CH[S.ch];$('#ctitle').textContent=(S.ch+1)+'. '+c.t;$('#cdesc').textContent=c.d;
+  fill('tgt',c.n);fill('mine',c.n);styleT.textContent=scope(c.css,'tgt');
+  $('#code').value=S.code[S.ch]??('.c {\n  display: '+(S.mode==='flex'?'flex':'grid')+';\n  \n}\n');$('#sol').hidden=true;$('#peek').textContent='Show solution';$('#sol').textContent=pretty(c.css);
+  document.querySelectorAll('#chips button').forEach((b,i)=>{b.className=i===S.ch?'on':'';b.textContent=(S.solved.includes(i)?'✓ ':'')+(i+1)+'. '+CH[i].t;});
+  check();
+}
+function check(){
+  const c=CH[S.ch];S.code[S.ch]=$('#code').value;styleM.textContent=scope($('#code').value,'mine');
+  const T=$('#tgt'),M=$('#mine'),tr=T.getBoundingClientRect(),mr=M.getBoundingClientRect();let ok=true;
+  for(let i=1;i<=c.n;i++){
+    const a=T.querySelector('.b'+i).getBoundingClientRect(),b=M.querySelector('.b'+i).getBoundingClientRect();
+    if([a.left-tr.left-(b.left-mr.left),a.top-tr.top-(b.top-mr.top),a.width-b.width,a.height-b.height].some(d=>Math.abs(d)>2)){ok=false;break;}
+  }
+  const s=$('#status');s.className='status'+(ok?' ok':'');s.textContent=ok?'Solved ✓ nice work':'Not matching yet';
+  if(ok&&!S.solved.includes(S.ch)){S.solved.push(S.ch);document.querySelectorAll('#chips button')[S.ch].textContent='✓ '+(S.ch+1)+'. '+c.t;}
+  save();
+}
+function buildChips(){$('#chips').innerHTML='';CH.forEach((c,i)=>{const b=document.createElement('button');b.onclick=()=>{S.ch=i;loadChal();};$('#chips').append(b);});}
+$('#code').addEventListener('input',check);
+$('#peek').onclick=()=>{const h=$('#sol').hidden;$('#sol').hidden=!h;$('#peek').textContent=h?'Hide solution':'Show solution';};
+addEventListener('resize',()=>{if(S.view==='chal')check();});
+
+/* ---------- cheatsheet ---------- */
+function buildRef(){$('#ref').innerHTML='';REF.forEach(([p,d,e])=>{const c=document.createElement('div');c.className='card';c.innerHTML='<code></code><p></p><pre></pre>';c.children[0].textContent=p;c.children[1].textContent=d;c.children[2].textContent=e;$('#ref').append(c);});}
+
+/* ---------- app shell ---------- */
+function show(v){S.view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='chal')loadChal();save();scrollTo(0,0);}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#theme').onclick=()=>{const r=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)').matches;
+  const cur=r.dataset.theme||(dark?'dark':'light');r.dataset.theme=cur==='dark'?'light':'dark';};
+const FCP=[['flex-direction',['row','row-reverse','column','column-reverse']],['flex-wrap',['nowrap','wrap','wrap-reverse']],['justify-content',['flex-start','center','flex-end','space-between','space-around','space-evenly']],['align-items',['stretch','flex-start','center','flex-end','baseline']],['align-content',['normal','flex-start','center','flex-end','space-between','space-around','space-evenly','stretch']],['gap','8px']];
+const FIP=[['flex',''],['flex-grow',''],['flex-shrink',''],['flex-basis',''],['order',''],['align-self',['auto','stretch','flex-start','center','flex-end','baseline']],['margin-left',''],['width',''],['height','']];
+const FNEUTRAL={'flex-direction':'row','flex-wrap':'nowrap','justify-content':'flex-start','align-items':'stretch','align-content':'normal'};
+const mk=(n,w,h)=>Array(n).fill().map((_,i)=>({width:w,height:typeof h==='function'?h(i):h}));
+const FPRESETS={'Row':{},'Center':{'justify-content':'center','align-items':'center'},'Space between':{'justify-content':'space-between','align-items':'flex-end'},
+'Column':{'flex-direction':'column','align-items':'flex-start',items:mk(4,'90px','40px')},
+'Wrap':{'flex-wrap':'wrap','justify-content':'center',gap:'12px',items:mk(7,'110px',i=>(40+i%3*15)+'px')},
+'Grow':{items:[{flex:'1',height:'60px'},{flex:'2',height:'60px'},{flex:'1',height:'60px'},{width:'80px',height:'60px'}]},
+'Stretch':{items:mk(5,'64px','')}};
+const FCH=[
+{t:'Center a row',d:'Put the boxes in the middle, both horizontally and vertically, with a 10px gap.',n:3,css:'.c{display:flex;justify-content:center;align-items:center;gap:10px}'},
+{t:'Spread out',d:'Push the first box to the left edge and the last to the right, with equal space between. Align all to the top.',n:4,css:'.c{display:flex;justify-content:space-between;align-items:flex-start}'},
+{t:'Stack in a column',d:'Stack the boxes vertically with an 8px gap, hugging the left side.',n:3,css:'.c{display:flex;flex-direction:column;gap:8px;align-items:flex-start}'},
+{t:'Share the space',d:'Boxes fill the row. Box 2 gets twice the space of the others.',n:3,css:'.c{display:flex;gap:8px}.b1{flex:1}.b2{flex:2}.b3{flex:1}'},
+{t:'Wrap and center',d:'Eight boxes wrap onto new lines, centered in both directions.',n:8,css:'.c{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center}'},
+{t:'Push one away',d:'Keep two boxes left and send box 3 to the far right using auto margin.',n:3,css:'.c{display:flex;gap:8px}.b3{margin-left:auto}'}];
+const FREF=[
+['display: flex','Turns an element into a flex container. Children become flex items.','display: flex;'],
+['flex-direction','Sets the main axis: row, column, or their reverse.','flex-direction: column;'],
+['flex-wrap','Lets items move onto new lines instead of shrinking.','flex-wrap: wrap;'],
+['flex-flow','Shorthand for flex-direction and flex-wrap.','flex-flow: row wrap;'],
+['justify-content','Aligns items along the main axis.','justify-content: space-between;'],
+['align-items','Aligns items along the cross axis.','align-items: center;'],
+['align-content','Spaces whole lines when there are several (needs wrap).','align-content: space-around;'],
+['gap','Space between items. Also row-gap and column-gap.','gap: 12px;'],
+['flex-grow','How much extra space an item takes, relative to the others.','flex-grow: 1;'],
+['flex-shrink','How much an item shrinks when space is tight. 0 stops shrinking.','flex-shrink: 0;'],
+['flex-basis','Starting size of an item before growing or shrinking.','flex-basis: 200px;'],
+['flex','Shorthand: grow shrink basis. flex: 1 means 1 1 0%.','flex: 1 1 0;'],
+['order','Changes visual order of items. Lower comes first.','order: -1;'],
+['align-self','Overrides align-items for one item.','align-self: flex-end;'],
+['margin: auto','Auto margins absorb free space, which pushes an item away.','margin-left: auto;']];
+const FX={CP:FCP,IP:FIP,NEUTRAL:FNEUTRAL,PRESETS:FPRESETS,CH:FCH,REF:FREF},GX={CP:GCP,IP:GIP,NEUTRAL:GNEUTRAL,PRESETS:GPRESETS,CH:GCH,REF:GREF};
+function defItems(){return S.mode==='flex'?[50,80,60,90,45,70].map(h=>({width:'64px',height:h+'px'})):[{},{},{},{},{},{}];}
+function setMode(m,init){
+ if(!init){S.store[S.mode]={C:S.C,items:S.items,sel:S.sel,ch:S.ch,solved:S.solved,code:S.code};
+  const n=S.store[m];if(n)Object.assign(S,n);else{S.C={};S.items=[];S.sel=0;S.ch=0;S.solved=[];S.code={};}}
+ S.mode=m;({CP,IP,NEUTRAL,PRESETS,CH,REF}=m==='flex'?FX:GX);
+ DEF={};CP.forEach(([k,v])=>DEF[k]=Array.isArray(v)?v[0]:v);
+ if(!Object.keys(S.C).length||!S.items.length){S.C={...DEF};S.items=defItems();S.sel=0;}
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ buildFields();buildPresets();buildChips();buildRef();sync();render();show(S.view);
+}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{if(b.dataset.m!==S.mode)setMode(b.dataset.m);});
+setMode(S.mode,true);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
